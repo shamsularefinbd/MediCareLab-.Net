@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AuraCare</title>
+    
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    
+    <style>
+            :root {
+                --brand-primary: #2c3e50;
+                --brand-accent: #10b981;
+                --bg-light: #f9fafb;
+            }
+
+            body {
+                background-color: var(--bg-light);
+                font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                color: #374151;
+            }
+
+            /* Navbar Styling */
+            .navbar {
+                background-color: white !important;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                padding: 0.75rem 1rem;
+            }
+
+            .navbar-brand {
+                font-weight: 700;
+                color: var(--brand-primary) !important;
+                letter-spacing: -0.5px;
+            }
+
+            .navbar-brand span {
+                color: var(--brand-accent);
+            }
+
+            .nav-link {
+                font-weight: 500;
+                color: #4b5563 !important;
+                transition: color 0.2s;
+            }
+
+            .nav-link:hover {
+                color: var(--brand-accent) !important;
+            }
+
+            /* Main Content Area */
+            main {
+                background: white;
+                border-radius: 8px;
+                padding: 2rem;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                margin-top: 2rem;
+            }
+
+            /* Footer */
+            footer {
+                border-top: 1px solid #e5e7eb;
+                padding: 1.5rem 0;
+                font-size: 0.875rem;
+                color: #6b7280;
+            }
+
+            /* Custom UI Buttons (Applying to your AJAX buttons) */
+            .btn-plus {
+                background-color: var(--brand-accent);
+                color: white;
+                border: none;
+            }
+
+            .btn-delete {
+                color: #ef4444;
+                cursor: pointer;
+            }
+    </style>
+
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script>
+                           function LoadData(TestId=null){
+                    var skillCntr=$("#testContainer");
+                $.ajax({
+                    url:"/Patient/AddNewTest"+(TestId!=null?"?id="+TestId:""),
+                    type:"GET",
+                    success:function(data){
+                        skillCntr.append(data);
+                    }
+                });
+            }
+
+            $(document).on("click","#btnPlus",function(e){
+                e.preventDefault();
+                LoadData();
+            });
+            $(document).on("click","#btnDelete",function(e){
+                e.preventDefault();
+                $(this).parent().parent().remove();
+            });
+    </script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light sticky-top">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-microscope me-2"></i>Aura<span>Care</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Tests" asp-action="Index">Test Catalog</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Patient" asp-action="Index">Patient Records</a>
+                        </li>
+                        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="adminMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Administration
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminMenu">
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <li><a class="dropdown-item" asp-area="" asp-controller="Role" asp-action="Index">Role Management</a></li>
+                                        <li><a class="dropdown-item" asp-area="" asp-controller="Role" asp-action="AssignRole">Assign Role</a></li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer mt-auto">
+        <div class="container text-center">
+            &copy; @DateTime.Now.Year — AuraCare Diagnostics
+            <span class="mx-2">|</span>
+            <small>Empowering Health Through Precision</small>
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    
+     <script>
+                $("#btnPlus").click(function (e) {
+                    e.preventDefault();
+                    // var testCntr = $("#testContainer");
+                    $.ajax({
+                        url: "/Patient/AddNewTest",
+                        type: "GET",
+                        success: function (data) {
+                            testCntr.append(data);
+                        }
+                    });
+                });
+                $(document).on("click", "#btnDelete", function (e) {
+                    e.preventDefault();
+                    $(this).parent().parent().remove();
+                })
+
+
+                    $(document).ready(function () {
+                        $(document).on('change', 'select[name="TestId"]', function () {
+                            var currentSelect = $(this);
+                            var selectedValue = currentSelect.val();
+                            var duplicateFound = false;
+                            if (selectedValue !== "") {
+                                $('select[name="TestId"]').not(currentSelect).each(function () {
+                                    if ($(this).val() === selectedValue) {
+                                        duplicateFound = true;
+                                        return false;
+                                    }
+                                });
+                            }
+
+                            if (duplicateFound) {
+                                alert("This test is already selected! Please choose another test.");
+                                currentSelect.val("");
+                            }
+                        });
+                    });
+     </script>
+    }
+</body>
+</html>

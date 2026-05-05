@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Patient>
+@{
+    ViewData["Title"] = "Aggregation";
+}
+
+<div class="row">
+    <div class="col-7">
+        <h2 class="display-4">Patient Info</h2>
+        <table class="table table-bordered table-striped table-sm">
+            <thead class="table-primary">
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Booking Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(xx => item.PatientName)</td>
+                        <td>@Html.DisplayFor(xx => item.Age)</td>
+                        <td>@item.BookingDate.ToString("dd-MMM-yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-5">
+        <h2 class="display-4">Aggregation Test</h2>
+        <table class="table table-bordered table-striped table-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Total Patient</th>
+                    <th>Avg/Total Age</th>
+                    <th>Min Booking Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@ViewBag.TotalCount</td>
+                    <td>@ViewBag.AvgAge</td>
+                    <td>@ViewBag.MinBookingDate?.ToString("dd/MM/yyyy")</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

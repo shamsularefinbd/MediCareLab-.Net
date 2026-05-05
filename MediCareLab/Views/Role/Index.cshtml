@@ -1,0 +1,52 @@
+@using Microsoft.AspNetCore.Identity
+@inject RoleManager<IdentityRole> _roleManager
+@{
+    ViewData["Title"] = "Roles";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Role Management</h2>
+
+    @if (ViewBag.msg != null)
+    {
+        <div class="alert alert-info">@ViewBag.msg</div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">Create New Role</div>
+        <div class="card-body">
+            <form asp-action="CreateRole" method="post" class="d-flex gap-2">
+                @* Controller parameter: string userRole *@
+                <input type="text" name="userRole" class="form-control"
+                       placeholder="Enter role name (e.g. Admin, Manager)" required />
+                <button type="submit" class="btn btn-primary">Create</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-dark text-white">Existing Roles</div>
+        <div class="card-body p-0">
+            <table class="table table-bordered table-hover mb-0">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>#</th>
+                        <th>Role Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ int i = 1; }
+                    @foreach (var role in _roleManager.Roles.ToList())
+                    {
+                        <tr>
+                            <td>@i++</td>
+                            <td>@role.Name</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a asp-action="AssignRole" class="btn btn-outline-success mt-3">Go to Assign Role →</a>
+</div>

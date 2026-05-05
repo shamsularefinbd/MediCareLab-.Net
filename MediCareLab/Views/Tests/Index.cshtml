@@ -1,0 +1,193 @@
+﻿@model IEnumerable<MediCareLab.Models.Test>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<style>
+    /* ===== General Page Styles ===== */
+    body {
+        background-color: #f0f4f8;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* ===== Page Title ===== */
+    h1 {
+        color: #1a73e8;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    /* ===== Create New Button ===== */
+    p a[href] {
+        display: inline-block;
+        background-color: #1a73e8;
+        color: #ffffff;
+        padding: 9px 22px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        margin-bottom: 18px;
+        letter-spacing: 0.3px;
+    }
+
+        p a[href]:hover {
+            background-color: #1558b0;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.35);
+            transform: translateY(-1px);
+        }
+
+        p a[href]:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+    /* ===== Table Wrapper ===== */
+    .table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background-color: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(26, 115, 232, 0.1);
+        border: 1px solid #dce8fb;
+    }
+
+        /* ===== Table Head ===== */
+        .table thead {
+            background-color: #1a73e8;
+        }
+
+            .table thead tr th {
+                color: #ffffff;
+                font-size: 0.88rem;
+                font-weight: 600;
+                padding: 14px 20px;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                border: none;
+            }
+
+        /* ===== Table Body Rows ===== */
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+            border-bottom: 1px solid #e8f0fe;
+        }
+
+            .table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .table tbody tr:hover {
+                background-color: #f0f6ff;
+            }
+
+            /* ===== Table Body Cells ===== */
+            .table tbody tr td {
+                padding: 13px 20px;
+                font-size: 0.93rem;
+                color: #3c4043;
+                vertical-align: middle;
+                border: none;
+            }
+
+            /* ===== Zebra Striping ===== */
+            .table tbody tr:nth-child(even) {
+                background-color: #f8fbff;
+            }
+
+                .table tbody tr:nth-child(even):hover {
+                    background-color: #e8f0fe;
+                }
+
+        /* ===== Action Links (Edit | Details | Delete) ===== */
+        .table tbody td a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            margin-right: 2px;
+        }
+
+            /* Edit */
+            .table tbody td a[href*="Edit"] {
+                color: #1a73e8;
+                background-color: #e8f0fe;
+            }
+
+                .table tbody td a[href*="Edit"]:hover {
+                    background-color: #1a73e8;
+                    color: #ffffff;
+                }
+
+            /* Details */
+            .table tbody td a[href*="Details"] {
+                color: #188038;
+                background-color: #e6f4ea;
+            }
+
+                .table tbody td a[href*="Details"]:hover {
+                    background-color: #188038;
+                    color: #ffffff;
+                }
+
+            /* Delete */
+            .table tbody td a[href*="Delete"] {
+                color: #d93025;
+                background-color: #fce8e6;
+            }
+
+                .table tbody td a[href*="Delete"]:hover {
+                    background-color: #d93025;
+                    color: #ffffff;
+                }
+
+        /* ===== Separator between action links ===== */
+        .table tbody td {
+            /* hide the | pipe character visually if needed */
+        }
+
+        /* ===== Empty Table Message (optional) ===== */
+        .table tbody tr td[colspan] {
+            text-align: center;
+            color: #9aa0a6;
+            font-style: italic;
+            padding: 30px;
+        }
+</style>
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TestName)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TestName)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.TestId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.TestId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.TestId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

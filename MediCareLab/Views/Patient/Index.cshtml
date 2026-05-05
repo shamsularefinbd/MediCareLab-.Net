@@ -1,0 +1,145 @@
+﻿@model IEnumerable<Patient>
+@{
+    ViewData["Title"] = "Patient Directory";
+}
+
+<style>
+    /* AuraCare Index Specific Styles */
+    .page-header {
+        border-bottom: 2px solid #f1f5f9;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+    }
+
+    .patient-card {
+        border: 1px solid #e5e7eb;
+        border-left: 4px solid var(--brand-accent); /* The Emerald accent */
+        transition: transform 0.2s, box-shadow 0.2s;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .patient-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .patient-img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border: 2px solid #f1f5f9;
+    }
+
+    .info-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+        color: #6b7280;
+        display: block;
+        margin-bottom: -2px;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: var(--brand-primary);
+    }
+
+    .test-badge {
+        background-color: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #d1fae5;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.85rem;
+        display: inline-block;
+        margin: 2px;
+    }
+
+    .btn-aura-primary {
+        background-color: var(--brand-accent);
+        color: white;
+        border: none;
+        font-weight: 500;
+    }
+
+    .btn-aura-primary:hover {
+        background-color: #059669;
+        color: white;
+    }
+</style>
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="fw-bold mb-0" style="color: var(--brand-primary);">Patient Directory</h2>
+        <p class="text-muted small mb-0">Manage and view recent diagnostic registrations</p>
+    </div>
+    <a asp-action="Create" asp-controller="Patient" class="btn btn-aura-primary px-4">
+        <i class="fa-solid fa-plus me-2"></i>New Patient
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        @foreach (var c in Model ?? Array.Empty<Patient>())
+        {
+            <div class="card patient-card mb-4">
+                <div class="card-header bg-white border-bottom-0 pt-3 px-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-3 d-flex align-items-center">
+                            <img src="@(c.Image ?? "/images/placeholder.png")" class="patient-img rounded-circle me-3" alt="Patient"/>
+                            <div>
+                                <span class="info-label">Full Name</span>
+                                <span class="info-value">@c.PatientName</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <span class="info-label">Booking Date</span>
+                            <span class="info-value">@c.BookingDate.ToString("dd-MM-yyyy hh:mm tt")</span>
+                        </div>
+                        <div class="col-md-2">
+                            <span class="info-label">Phone</span>
+                            <span class="info-value">@c.Phone</span>
+                        </div>
+                        <div class="col-md-1">
+                            <span class="info-label">Age</span>
+                            <span class="info-value">@c.Age</span>
+                        </div>
+                        <div class="col-md-1 text-center">
+                            @(c.MaritalStatus?"Marreid":"Unmarried")
+                        </div>
+
+                        <div class="col-md-3 text-end">
+                            <a asp-action="Edit" asp-route-id="@c.PatientId" class="btn btn-link text-decoration-none text-success p-2">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@c.PatientId" class="btn btn-link text-decoration-none text-danger p-2">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body bg-light px-4 py-3">
+                    <div class="d-flex flex-wrap align-items-center">
+                        <span class="small fw-bold text-uppercase text-muted me-3">Prescribed Tests:</span>
+                        @if (c.LabEntries != null && c.LabEntries.Any())
+                        {
+                            foreach (var item in c.LabEntries)
+                            {
+                                <span class="test-badge">
+                                    <i class="fa-solid fa-vial me-1 small"></i> @(item.Test?.TestName ?? "Unnamed Test")
+                                </span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted small">No tests assigned.</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

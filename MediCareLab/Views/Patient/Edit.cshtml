@@ -1,0 +1,126 @@
+﻿@model PatientVM
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="row">
+    <div class="col">
+        <div id="panel"></div>
+        <form id="frmEdit"
+              asp-action="Edit"
+              asp-controller="Patient"
+              data-ajax-method="post"
+              data-ajax-mode="replace"
+              data-ajax-update="#panel"
+              data-ajax-success="success"
+              data-ajax="true" enctype="multipart/form-data">
+            <div class="d-flex justify-content-between">
+                <div class="col-6">
+                    <h1 class="display-5">Edit Patient</h1>
+                    <input type="hidden" asp-for="PatientId" />
+                    <input type="hidden" asp-for="Image" />
+                    <div class="row mb-2">
+                        <label class="col-form-label col-form-label-sm col-3" asp-for="PatientName"></label>
+                        <div class="col-7">
+                            <input asp-for="PatientName" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-2">
+                            <span asp-validation-for="PatientName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <label class="col-form-label col-form-label-sm col-3" asp-for="DateOfBirth"></label>
+                        <div class="col-7">
+                            <input asp-for="DateOfBirth" ,"{0:dd-MM-yyyy}", class="form-control form-control-sm" type="date" />
+                        </div>
+                        <div class="col-2">
+                            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                   <div class="row mb-2">
+                        <label class="col-form-label col-form-label-sm col-3" asp-for="Age">Age</label>
+                        <div class="col-7">
+                            <input asp-for="Age" class="form-control shadow-sm" />
+                        </div>
+                        <div class="col-2">
+                            <span asp-validation-for="Age" class="text-danger small"></span>
+
+                        </div>
+                   </div>
+
+                    <div class="row mb-2">
+                        <label class="col-form-label col-form-label-sm col-3" asp-for="Phone"></label>
+                        <div class="col-7">
+                            <input asp-for="Phone" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-2">
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <label class="col-form-label col-form-label-sm col-3" asp-for="ImageFile"></label>
+                        <div class="col-7">
+                            <input asp-for="ImageFile" class="form-control form-control-sm mb-1" type="file" />
+                            <img src="@Model.Image" width="32" class="rounded-2" />
+                        </div>
+                        <div class="col-2">
+                            <span asp-validation-for="ImageFile" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <label class="col-form-label col-form-label-sm col-3" asp-for="BookingDate"></label>
+                        <div class="col-7">
+                            <input asp-for="BookingDate" ,"{0:dd-MM-yyyy}", class="form-control form-control-sm" type="date" />
+                        </div>
+                        <div class="col-2">
+                            <span asp-validation-for="BookingDate" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <label class="col-form-label col-form-label-sm col-3" asp-for="MaritalStatus"></label>
+                        <div class="col-7">
+                            <input asp-for="MaritalStatus" type="checkbox" />
+                        </div>
+                        <div class="col-2">
+                            <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+
+                        <div class="col-10 offset-3">
+                            <input type="submit" value="Update" class="btn btn-primary" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <h1 class="display-5">Test List</h1>
+                    <div class="d-flex justify-content-end">
+                        <a class="btn btn-outline-primary btn-sm mb-1" id="btnPlus">+</a>
+                    </div>
+                    <div id="testContainer">
+                        @foreach (var item in Model.TestList)
+                        {
+                            <script>
+                                LoadData(@item)
+                            </script>
+                        }
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js"></script>
+    <script src="~/lib/ajax/dist/jquery.unobtrusive-ajax.js"></script>
+
+    <script>
+        function success(){
+            $("#frmEdit").trigger('reset')
+        }
+    </script>
+
+}

@@ -1,0 +1,58 @@
+@using MediCareLab.Data
+@{
+    ViewData["Title"] = "Assign Role";
+    var users = (ViewBag.users as IQueryable<ApplicationUser>)?.ToList();
+    var roles = (ViewBag.roles as IQueryable<Microsoft.AspNetCore.Identity.IdentityRole>)?.ToList();
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Assign Role to User</h2>
+
+    @if (ViewBag.msg != null)
+    {
+        <div class="alert alert-info">@ViewBag.msg</div>
+    }
+
+    <div class="card">
+        <div class="card-header bg-dark text-white">Select User & Role</div>
+        <div class="card-body">
+            <form asp-action="AssignRole" method="post">
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <label class="form-label fw-bold">User (Email)</label>
+                        @* Controller parameter: string userData — finds user by email *@
+                        <select name="userData" class="form-select" required>
+                            <option value="">-- Select User --</option>
+                            @if (users != null)
+                            {
+                                foreach (var user in users)
+                                {
+                                    <option value="@user.Email">@user.Name (@user.Email)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label fw-bold">Role</label>
+                        @* Controller parameter: string roleData *@
+                        <select name="roleData" class="form-select" required>
+                            <option value="">-- Select Role --</option>
+                            @if (roles != null)
+                            {
+                                foreach (var role in roles)
+                                {
+                                    <option value="@role.Name">@role.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-success w-100">Assign</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">← Back to Roles</a>
+</div>

@@ -1,0 +1,102 @@
+﻿@model IEnumerable<Test>
+
+<div class="vc-container">
+    <h5 class="mb-4" style="color: #333; font-weight: 600;">Available Diagnostic Tests</h5>
+    
+    <div class="vc-grid">
+        @foreach (var s in Model)
+        {
+            <span class="vc-badge">
+                <span class="vc-dot"></span>
+                @s.TestName
+            </span>
+        }
+    </div>
+
+    <div class="vc-footer">
+        <span class="vc-count">
+            <span class="vc-count-badge">@Model.Count()</span>
+            Services available in this clinic
+        </span>
+    </div>
+</div>
+
+<style>
+    /* Container Styling */
+    .vc-container {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eef2f6;
+    }
+
+    /* Grid Layout */
+    .vc-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    /* Badge Styling */
+    .vc-badge {
+        display: inline-flex;
+        align-items: center;
+        background-color: #f0f7ff;
+        color: #0056b3;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border: 1px solid #d0e3ff;
+        transition: all 0.3s ease;
+        cursor: default;
+    }
+
+        .vc-badge:hover {
+            background-color: #0056b3;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 86, 179, 0.2);
+        }
+
+    /* The Dot */
+    .vc-dot {
+        height: 8px;
+        width: 8px;
+        background-color: #28a745; /* Success Green */
+        border-radius: 50%;
+        margin-right: 10px;
+        display: inline-block;
+    }
+
+    .vc-badge:hover .vc-dot {
+        background-color: #ffffff;
+    }
+
+    /* Footer & Count */
+    .vc-footer {
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+        display: flex;
+        align-items: center;
+    }
+
+    .vc-count {
+        color: #6c757d;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .vc-count-badge {
+        background: #343a40;
+        color: #fff;
+        padding: 2px 10px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 0.85rem;
+    }
+</style>
